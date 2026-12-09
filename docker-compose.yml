@@ -1,0 +1,76 @@
+services:
+  # ---------- WORDPRESS ----------
+  wordpress-db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: user
+      MARIADB_PASSWORD: Sio%2026
+      MARIADB_ROOT_PASSWORD: Sio%2026
+    volumes:
+      - wordpress-db-data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:latest
+    restart: unless-stopped
+    depends_on:
+      - wordpress-db
+    ports:
+      - "8080:80"            # port hôte 8080 -> port 80 du conteneur
+    environment:
+      WORDPRESS_DB_HOST: wordpress-db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: user
+      WORDPRESS_DB_PASSWORD: Sio%2026
+    volumes:
+      - wordpress-data:/var/www/html
+
+  # ---------- ZABBIX ----------
+  zabbix-db:
+    image: mariadb:10.11
+    # MariaDB 10.11 (version LTS), supportée par Zabbix 7.0
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_bin
+    # Mêmes options d'encodage que pour MySQL
+    environment:
+      MARIADB_DATABASE: zabbix
+      MARIADB_USER: user
+      MARIADB_PASSWORD: Sio%2026
+      MARIADB_ROOT_PASSWORD: Sio%2026
+    volumes:
+      - zabbix-db-data:/var/lib/mysql
+
+  zabbix-server:
+    image: zabbix/zabbix-server-mysql:7.0-alpine-latest
+    restart: unless-stopped
+    depends_on:
+      - zabbix-db
+    ports:
+      - "10051:10051"        # port utilisé par les agents Zabbix
+    environment:
+      DB_SERVER_HOST: zabbix-db
+      MYSQL_DATABASE: zabbix
+      MYSQL_USER: user
+      MYSQL_PASSWORD: Sio%2026
+      MYSQL_ROOT_PASSWORD: Sio%2026
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-mysql:7.0-alpine-latest
+    restart: unless-stopped
+    depends_on:
+      - zabbix-server
+    ports:
+      - "8081:8080"          # port hôte 8081 -> interface web Zabbix
+    environment:
+      ZBX_SERVER_HOST: zabbix-server
+      DB_SERVER_HOST: zabbix-db
+      MYSQL_DATABASE: zabbix
+      MYSQL_USER: user
+      MYSQL_PASSWORD: Sio%2026
+      PHP_TZ: Europe/Paris
+
+volumes:
+  wordpress-db-data:
+  wordpress-data:
+  zabbix-db-data:
