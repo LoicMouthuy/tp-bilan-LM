@@ -5,14 +5,12 @@ Loïc Mouthuy
 BTS SIO
 
 <aside>
-❗
 
 # Sommaire
 
 </aside>
 
 <aside>
-❗
 
 # Environnement de base
 
@@ -21,7 +19,6 @@ BTS SIO
 ![image.png](image/6c346428-211c-4d5e-a373-e7715e33ecf3.png)
 
 <aside>
-❗
 
 # Script pour Docker
 
@@ -54,19 +51,17 @@ Pour utiliser ce script il faudra évidemment donner les droits d’exécution a
 
 Le script permet donc d’afficher les versions de Docker et Docker Compose ce qui permet de s’assurer qu’il sont bien installer sur la machine :
 
-![image.png](image.png)
+![image.png](image/image.png)
 
 **Attention** : avec ce script, Compose s’utilise avec la commande “docker compose” et non “docker-compose”
 
 <aside>
-❗
 
 # Wordpress et Zabbix
 
 </aside>
 
 <aside>
-📌
 
 ## Installation via Docker Compose
 
@@ -74,7 +69,7 @@ Le script permet donc d’afficher les versions de Docker et Docker Compose ce q
 
 Pour simplifier la tâche, nous allons crée un fichier “docker-compose.yml” qui va lancer les deux applications, chacune avec sa base de données. Pour ce faire on va crée un dossier tp-docker :
 
-![image.png](image%201.png)
+![image.png](image/image%201.png)
 
 Puis on va crée un fichier intitulé “docker-compose.yml” contenant ceci :
 
@@ -229,14 +224,13 @@ docker compose ps  # vérifie qu'ils sont tous "running"
 
 “docker compose up -d“ va démarrer tout les conteneurs :
 
-![image.png](image%202.png)
+![image.png](image/image%202.png)
 
 “docker compose ps” va permettre de voir si tout les containeurs sont up :
 
-![image.png](image%203.png)
+![image.png](image/image%203.png)
 
 <aside>
-📌
 
 ## Test
 
@@ -246,18 +240,17 @@ Maintenant que tout nos containeurs sont en marche, nous allons tester la connec
 
 Tout d’abord nous essayons Wordpress avec notre adresse IP étant 192.168.20.57 et le port utilisé 8080 :
 
-![image.png](image%204.png)
+![image.png](image/image%204.png)
 
 On accède bien à la page d’accueil de Wordpress en utilisant “192.168.20.57:8080”.
 
 Maintenant testons Zabbix avec la même IP et le port 8081 :
 
-![image.png](image%205.png)
+![image.png](image/image%205.png)
 
 De même, on accède parfaitement à l’interface web de Zabbix en utilisant “192.168.20.57:8081”
 
 <aside>
-❗
 
 # Repository github
 
@@ -265,7 +258,7 @@ De même, on accède parfaitement à l’interface web de Zabbix en utilisant �
 
 Maintenant que la production est terminé nous allons la pousser sur notre github. Tout d’abord nous créons le repository GitHub :
 
-![image.png](image%206.png)
+![image.png](image/image%206.png)
 
 Puis nous installons git et nous “présentons” :
 
@@ -311,8 +304,8 @@ git push -u origin main
 
 Puis on effectue un “git status” pour vérifier que ca à fonctionner (cela doit afficher qu’il n’y a plus rien à valider) :
 
-![image.png](image%207.png)
+![image.png](image/image%207.png)
 
 On peut également vérifier que les fichiers on était ajouter sur GitHub :
 
-![image.png](image%208.png)
+![image.png](image/image%208.png)
