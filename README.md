@@ -18,7 +18,7 @@ BTS SIO
 
 </aside>
 
-![image.png](6c346428-211c-4d5e-a373-e7715e33ecf3.png)
+![image.png](image/6c346428-211c-4d5e-a373-e7715e33ecf3.png)
 
 <aside>
 ❗
